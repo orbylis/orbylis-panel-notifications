@@ -36,14 +36,14 @@ public class Notifications.ListItem : Granite.Bin {
             warning ("Invalid regex: %s", e.message);
         }
 
-        settings = new Settings ("io.elementary.panel.notifications");
+        settings = new Settings ("org.orbylis.panel.notifications");
     }
 
     class construct {
         set_css_name ("notification");
 
         var provider = new Gtk.CssProvider ();
-        provider.load_from_resource ("/com/oculusdesktop/wingpanel/notifications/ListItem.css");
+        provider.load_from_resource ("/org/orbylis/wingpanel/notifications/ListItem.css");
 
         Gtk.StyleContext.add_provider_for_display (
             Gdk.Display.get_default (),
@@ -274,7 +274,7 @@ public class Notifications.ListItem : Granite.Bin {
         notification = value;
         binding++;
 
-        Icon app_icon = new ThemedIcon ("com.oculusdesktop.notifications");
+        Icon app_icon = new ThemedIcon ("org.orbylis.notifications");
         File? icon_file = null;
         if (notification.app_icon.contains ("/")) {
             icon_file = File.new_for_uri (notification.app_icon);

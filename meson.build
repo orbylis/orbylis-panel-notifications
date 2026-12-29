@@ -5,7 +5,7 @@ project(
     meson_version: '>= 0.58.0'
 )
 
-gettext_name = 'com.oculusdesktop.panel.' + meson.project_name()
+gettext_name = 'org.orbylis.panel.' + meson.project_name()
 gnome = import('gnome')
 i18n = import('i18n')
 
@@ -16,7 +16,7 @@ add_global_arguments(
     '-DGETTEXT_PACKAGE="@0@"'.format(gettext_name),
     language:'c'
 )
-add_project_arguments('-DG_LOG_DOMAIN="com.oculusdesktop.panel.notifications"', language:'c')
+add_project_arguments('-DG_LOG_DOMAIN="org.orbylis.panel.notifications"', language:'c')
 
 gresource = gnome.compile_resources(
     'gresource',

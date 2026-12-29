@@ -37,14 +37,14 @@ public class Notifications.ListHeader : Granite.Bin {
 
     static construct {
         provider = new Gtk.CssProvider ();
-        provider.load_from_resource ("/com/oculusdesktop/wingpanel/notifications/ListHeader.css");
+        provider.load_from_resource ("/org/orbylis/wingpanel/notifications/ListHeader.css");
         Gtk.StyleContext.add_provider_for_display (
             Gdk.Display.get_default (),
             provider,
             Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION
         );
 
-        settings = new Settings ("io.elementary.panel.notifications");
+        settings = new Settings ("org.orbylis.panel.notifications");
         headers = (HashTable<string, bool>) settings.get_value ("headers");
     }
 

@@ -1,6 +1,6 @@
 /*
  * SPDX-License-Identifier: LGPL-2.1-or-later
- * SPDX-FileCopyrightText: 2026 Oculus Desktop
+ * SPDX-FileCopyrightText: 2026 Orbylis Desktop
  */
 
 // The notification history, in SQLite through Gom. Everything that touches the database or a file runs on Gom's own
@@ -54,7 +54,7 @@ public class Notifications.Store : Object {
     }
 
     public static string default_path () {
-        return Path.build_filename (Environment.get_user_data_dir (), "com.oculusdesktop.wingpanel", "notifications.db");
+        return Path.build_filename (Environment.get_user_data_dir (), "org.orbylis.panel", "notifications.db");
     }
 
     construct {

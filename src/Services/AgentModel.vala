@@ -1,9 +1,9 @@
 /*
  * SPDX-License-Identifier: LGPL-2.1-or-later
- * SPDX-FileCopyrightText: 2026 Oculus Desktop
+ * SPDX-FileCopyrightText: 2026 Orbylis Desktop
  */
 
-// The person's default agent as a place to have the summary written, through `oculus-agent`'s generic ask command.
+// The person's default agent as a place to have the summary written, through `orbylis-agent`'s generic ask command.
 // Using it sends the notifications to the agent's vendor, so it is only for the one the person agreed to in Settings.
 public class Notifications.AgentModel : Object {
     // The summary-model setting holds this and the agent's id once the person has agreed to it
@@ -17,7 +17,7 @@ public class Notifications.AgentModel : Object {
     }
 
     private static string program () {
-        return Environment.get_variable ("NOTIFICATIONS_AGENT_COMMAND") ?? "oculus-agent";
+        return Environment.get_variable ("NOTIFICATIONS_AGENT_COMMAND") ?? "orbylis-agent";
     }
 
     private static async string run (string[] argv, string? input, Cancellable cancel) throws Error {

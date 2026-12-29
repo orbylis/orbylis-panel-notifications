@@ -105,7 +105,7 @@ public class Notifications.NotificationsList : Granite.Bin {
         list_model.items_changed.connect (on_items_changed);
         on_items_changed ();
 
-        var settings = new GLib.Settings ("io.elementary.notifications");
+        var settings = new GLib.Settings ("org.orbylis.notifications");
         settings.bind ("do-not-disturb", not_disturb_switch, "active", DEFAULT);
 
         settings_btn.clicked.connect (show_settings);

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- The keys of the desktop's keybinding schema that the tooltip reads, for the tests -->
 <schemalist>
-  <schema path="/io/elementary/panel/keybindings/" id="io.elementary.panel.keybindings">
+  <schema path="/org/orbylis/panel/keybindings/" id="org.orbylis.panel.keybindings">
     <key name="panel-notifications-menu" type="as">
       <default>['&lt;Super&gt;m']</default>
     </key>

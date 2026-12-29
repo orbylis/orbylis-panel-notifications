@@ -1,6 +1,6 @@
 /*
  * SPDX-License-Identifier: LGPL-2.1-or-later
- * SPDX-FileCopyrightText: 2026 Oculus Desktop
+ * SPDX-FileCopyrightText: 2026 Orbylis Desktop
  */
 
 // One line of the summary. With a notification it gets a button that opens it.
@@ -25,7 +25,7 @@ public class Notifications.Digest : Object {
     private const int MAX_BATCHES = 4;
     private const int MAX_ROWS = 6;
     private const string CUT_MARK = " […cut]";
-    private const string APPS_SCHEMA = "io.elementary.notifications.applications";
+    private const string APPS_SCHEMA = "org.orbylis.notifications.applications";
 
     private const string SYSTEM = "You summarize a person's waiting notifications. You get the current time, whether Do Not "
         + "Disturb is on, and numbered notification blocks. A field that is absent is empty or at its default. Answer with a "
@@ -99,8 +99,8 @@ public class Notifications.Digest : Object {
         client.max_tokens = 300;
 
         var source = SettingsSchemaSource.get_default ();
-        if (source != null && source.lookup ("io.elementary.notifications", true) != null) {
-            notify_settings = new Settings ("io.elementary.notifications");
+        if (source != null && source.lookup ("org.orbylis.notifications", true) != null) {
+            notify_settings = new Settings ("org.orbylis.notifications");
         }
 
         var network = NetworkMonitor.get_default ();

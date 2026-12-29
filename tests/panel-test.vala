@@ -200,7 +200,7 @@ string saved_titles () {
 }
 
 Variant setting (string key) {
-    return new Settings ("io.elementary.panel.notifications").get_value (key);
+    return new Settings ("org.orbylis.panel.notifications").get_value (key);
 }
 
 /* ---- The panel ---- */
@@ -234,9 +234,9 @@ void tear_down (void* fixture) {
     }
     popover.activate_action (Wingpanel.Indicator.MESSAGES + ".clear-all", null);
     foreach (unowned var key in new string[] { "summaries", "headers" }) {
-        new Settings ("io.elementary.panel.notifications").reset (key);
+        new Settings ("org.orbylis.panel.notifications").reset (key);
     }
-    new Settings ("io.elementary.notifications").reset ("do-not-disturb");
+    new Settings ("org.orbylis.notifications").reset ("do-not-disturb");
     until (() => items ().length == 0, "an empty list");
 }
 
@@ -250,7 +250,7 @@ void test_empty (void* fixture) {
 
 void test_received (void* fixture) {
     var id = post_notification ("mail", "Invoice due", "Pay by Friday.\n  Thanks & <regards>", { "default", "", "reply", "Reply", "x", " " });
-    Test.expect_message ("com.oculusdesktop.panel.notifications", LogLevelFlags.LEVEL_WARNING, "*sent without label*");
+    Test.expect_message ("org.orbylis.panel.notifications", LogLevelFlags.LEVEL_WARNING, "*sent without label*");
     until (() => items ().length == 1, "the notification");
     Test.assert_expected_messages ();
     var item = item_titled ("Invoice due");
@@ -284,15 +284,15 @@ void test_not_kept (void* fixture) {
     hints["x-canonical-private-synchronous"] = "volume";
     post_notification ("mail", "Volume", "", {}, hints);
     post_notification ("", "Network", "", {}, null, 0, "NetworkManager");
-    new Settings.with_path ("io.elementary.notifications.applications",
-                            "/io/elementary/notifications/applications/chat/").set_boolean ("remember", false);
+    new Settings.with_path ("org.orbylis.notifications.applications",
+                            "/org/orbylis/notifications/applications/chat/").set_boolean ("remember", false);
     post_notification ("chat", "Forgotten");
     post_notification ("mail", "Kept");
     until (() => item_titled ("Kept") != null, "the one to keep");
     pause_for (200);
     assert_cmpuint (items ().length, CompareOperator.EQ, 1);
-    new Settings.with_path ("io.elementary.notifications.applications",
-                            "/io/elementary/notifications/applications/chat/").reset ("remember");
+    new Settings.with_path ("org.orbylis.notifications.applications",
+                            "/org/orbylis/notifications/applications/chat/").reset ("remember");
 }
 
 void test_closed_by_the_server (void* fixture) {
@@ -391,7 +391,7 @@ void test_collapsing (void* fixture) {
 }
 
 void test_do_not_disturb (void* fixture) {
-    var settings = new Settings ("io.elementary.notifications");
+    var settings = new Settings ("org.orbylis.notifications");
     assert_true ("Middle-click to enable Do Not Disturb" in icon.tooltip_markup
                  || state () == NotificationsIndicator.SymbolState.NORMAL);
     var controllers = icon.observe_controllers ();
@@ -411,10 +411,10 @@ void test_do_not_disturb (void* fixture) {
     until (() => state () == NotificationsIndicator.SymbolState.NORMAL, "the bell");
 
     var symbol = (NotificationsIndicator.Symbol) icon;
-    Test.expect_message ("com.oculusdesktop.panel.notifications", LogLevelFlags.LEVEL_WARNING, "*undefined state*");
+    Test.expect_message ("org.orbylis.panel.notifications", LogLevelFlags.LEVEL_WARNING, "*undefined state*");
     symbol.state = "no such state";
     Test.assert_expected_messages ();
-    Test.expect_message ("com.oculusdesktop.panel.notifications", LogLevelFlags.LEVEL_WARNING, "*undefined state*");
+    Test.expect_message ("org.orbylis.panel.notifications", LogLevelFlags.LEVEL_WARNING, "*undefined state*");
     symbol.state_index = 99;
     Test.assert_expected_messages ();
     assert_cmpstr (symbol.state, CompareOperator.EQ, NotificationsIndicator.SymbolState.NORMAL);
@@ -427,7 +427,7 @@ void test_summary (void* fixture) {
     var summary = find_all (popover, typeof (SummaryView))[0];
     assert_false (summary.visible);
 
-    new Settings ("io.elementary.panel.notifications").set_boolean ("summaries", true);
+    new Settings ("org.orbylis.panel.notifications").set_boolean ("summaries", true);
     indicator.opened ();
     until (() => summary.visible && shows (summary, "The rest can wait."), "the summary");
     assert_nonnull (button_with_icon (summary, "go-next-symbolic"));
@@ -437,7 +437,7 @@ void test_summary (void* fixture) {
     until (() => "%u.default".printf (id) in activated, "the notification to open");
     indicator.closed ();
 
-    new Settings ("io.elementary.panel.notifications").set_boolean ("summaries", false);
+    new Settings ("org.orbylis.panel.notifications").set_boolean ("summaries", false);
     until (() => !summary.visible, "no summary");
 }
 
@@ -577,7 +577,7 @@ bool shows_any (Gtk.Widget from, string text) {
 // With the panel closed the summary is only noted; its lines are made when it is shown
 void test_summary_closed (void* fixture) {
     var store = new ListStore (typeof (Notifications.Notification));
-    var settings = new Settings ("io.elementary.panel.notifications");
+    var settings = new Settings ("org.orbylis.panel.notifications");
     settings.set_boolean ("summaries", true);
     var digest = new Digest (store, settings);
     digest.debounce_ms = 100;
@@ -714,7 +714,7 @@ void test_row_reused (void* fixture) {
                                    "mail.desktop", 1, 0, ":1.1", false);
     var headers = new HashTable<string, bool> (str_hash, str_equal);
     headers["mail.desktop"] = true; // its group is open
-    new Settings ("io.elementary.panel.notifications").set_value ("headers", headers);
+    new Settings ("org.orbylis.panel.notifications").set_value ("headers", headers);
     var item = new ListItem ();
     var removed = 0;
     item.remove.connect (() => removed++);
@@ -882,8 +882,8 @@ int main (string[] args) {
     Environment.set_variable ("GIO_USE_VFS", "local", true);
     Environment.set_variable ("GDK_DEBUG", "no-portals", true);
     // Whether AI is on is asked of the stand-in model service, not of this account's setting or a parent's rule
-    Environment.set_variable ("OCULUS_MODELS_SOCKET",
-                              Path.build_filename (root, "oculus-models", "api.sock"), true);
+    Environment.set_variable ("ORBYLIS_MODELS_SOCKET",
+                              Path.build_filename (root, "orbylis-models", "api.sock"), true);
     desktop_file ("mail", "Mail");
     desktop_file ("chat", "Chat");
     desktop_file ("gala-other", "Other");
@@ -934,7 +934,7 @@ int main (string[] args) {
                 "RequestName", new Variant ("(su)", name, 0), null, DBusCallFlags.NONE, -1);
         }
 
-        app = new Gtk.Application ("com.oculusdesktop.NotificationsPanelTest", ApplicationFlags.NON_UNIQUE);
+        app = new Gtk.Application ("org.orbylis.NotificationsPanelTest", ApplicationFlags.NON_UNIQUE);
         app.register ();
         Application.set_default (app);
         Bus.get_sync (BusType.SESSION).exit_on_close = false;

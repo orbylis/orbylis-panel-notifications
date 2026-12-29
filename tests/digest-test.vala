@@ -27,7 +27,7 @@ async void wait (uint ms) {
 }
 
 string[] batches_of (ListStore store, int budget, out int omitted) {
-    var digest = new Digest (store, new Settings ("io.elementary.panel.notifications"));
+    var digest = new Digest (store, new Settings ("org.orbylis.panel.notifications"));
     return digest.build_batches (budget, new DateTime.now_local (), out omitted);
 }
 
@@ -44,7 +44,7 @@ void set_up (void* fixture) {
     foreach (unowned var file in new string[] { "requests.json", "agent.log", "agent-fails", "installed" }) {
         forget (file);
     }
-    var settings = new Settings ("io.elementary.panel.notifications");
+    var settings = new Settings ("org.orbylis.panel.notifications");
     foreach (unowned var key in new string[] { "summaries", "summary-model", "summary-background" }) {
         settings.reset (key);
     }
@@ -70,7 +70,7 @@ void tear_down (void* fixture) {
 
 // A list and the summary that follows it
 class Watched {
-    public Settings settings = new Settings ("io.elementary.panel.notifications");
+    public Settings settings = new Settings ("org.orbylis.panel.notifications");
     public ListStore store = new ListStore (typeof (Notifications.Notification));
     public Digest digest;
 
@@ -118,8 +118,8 @@ void test_blocks_fields (void* fixture) {
 
     // The per-app choices are read where the server reads them
     var app_id = ((Notifications.Notification) store.get_item (0)).desktop_id.replace (".desktop", "");
-    new Settings.with_path ("io.elementary.notifications.applications",
-                            new Settings ("io.elementary.notifications").path + "applications/%s/".printf (app_id)).set_boolean ("bubbles", false);
+    new Settings.with_path ("org.orbylis.notifications.applications",
+                            new Settings ("org.orbylis.notifications").path + "applications/%s/".printf (app_id)).set_boolean ("bubbles", false);
 
     int omitted;
     var text = string.joinv ("", batches_of (store, Digest.BUDGET, out omitted));
@@ -425,10 +425,10 @@ void put (string file, string content) {
     }
 }
 
-// A stand-in for oculus-agent's two generic commands
+// A stand-in for orbylis-agent's two generic commands
 void fake_agent () {
-    var path = Path.build_filename (state, "oculus-agent");
-    put ("oculus-agent", "#!/bin/sh\n"
+    var path = Path.build_filename (state, "orbylis-agent");
+    put ("orbylis-agent", "#!/bin/sh\n"
         + "d=$(dirname \"$0\")\n"
         + "if [ \"$1\" = --ask-info ]; then cat \"$d/info.json\"; exit 0; fi\n"
         + "cat >>\"$d/agent.log\"; echo >>\"$d/agent.log\"\n"

@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <schemalist>
-<enum id="io.elementary.panel.notifications.summary-background">
+<enum id="org.orbylis.panel.notifications.summary-background">
   <value nick="auto" value="0"/>
   <value nick="always" value="1"/>
   <value nick="plugged-in" value="2"/>
   <value nick="on-open" value="3"/>
 </enum>
-<schema path="/io/elementary/panel/notifications/" id="io.elementary.panel.notifications">
+<schema path="/org/orbylis/panel/notifications/" id="org.orbylis.panel.notifications">
   <key name="headers" type="a{sb}">
     <default>{}</default>
     <summary>The expanded state of the headers</summary>
@@ -22,7 +22,7 @@
     <summary>The model that writes the summary</summary>
     <description>The id of an installed model. Empty, or a model that is no longer installed, picks one: a model on the neural processor first. "agent:" and an agent's id (set by Settings once the person agrees) sends the notifications to that agent while it is the default agent and there is a network.</description>
   </key>
-  <key name="summary-background" enum="io.elementary.panel.notifications.summary-background">
+  <key name="summary-background" enum="org.orbylis.panel.notifications.summary-background">
     <default>'auto'</default>
     <summary>When to summarize before the panel is opened</summary>
     <description>auto: always with a model on the neural processor, otherwise only on mains power. always: on battery too. plugged-in: only on mains power. on-open: only when the panel is opened.</description>

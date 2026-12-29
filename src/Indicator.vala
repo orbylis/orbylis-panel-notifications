@@ -9,8 +9,8 @@ public class Notifications.Indicator : Wingpanel.Indicator {
     // How much of the history is added to the list in one change to it
     public const int CHUNK = 200;
 
-    private const string CHILD_SCHEMA_ID = "io.elementary.notifications.applications";
-    private const string KEYBINDING_SCHEMA = "io.elementary.panel.keybindings";
+    private const string CHILD_SCHEMA_ID = "org.orbylis.notifications.applications";
+    private const string KEYBINDING_SCHEMA = "org.orbylis.panel.keybindings";
     private const string REMEMBER_KEY = "remember";
 
     private static GLib.HashTable<string, GLib.DateTime> app_datetime;
@@ -59,7 +59,7 @@ public class Notifications.Indicator : Wingpanel.Indicator {
         GLib.Intl.bindtextdomain (Notifications.GETTEXT_PACKAGE, Notifications.LOCALEDIR);
         GLib.Intl.bind_textdomain_codeset (Notifications.GETTEXT_PACKAGE, "UTF-8");
 
-        notify_settings = new GLib.Settings ("io.elementary.notifications");
+        notify_settings = new GLib.Settings ("org.orbylis.notifications");
         app_settings_cache = new Gee.HashMap<string, Settings> ();
 
         monitor = new NotificationsMonitor ();
@@ -71,11 +71,11 @@ public class Notifications.Indicator : Wingpanel.Indicator {
         };
 
         // Made here, not with the popover, so the summary is kept up while the panel is closed
-        digest = new Digest (sort_list_model, new Settings ("io.elementary.panel.notifications"));
+        digest = new Digest (sort_list_model, new Settings ("org.orbylis.panel.notifications"));
         Marble.AiGate.get_default ().bind_property ("available", digest, "available", BindingFlags.SYNC_CREATE);
         watch_power.begin ();
 
-        panel_settings = new GLib.Settings ("io.elementary.panel.notifications");
+        panel_settings = new GLib.Settings ("org.orbylis.panel.notifications");
         store = new Store ();
         load_history.begin ();
 
@@ -102,7 +102,7 @@ public class Notifications.Indicator : Wingpanel.Indicator {
 
     public override Gtk.Widget get_display_widget () {
         if (dynamic_icon == null) {
-            dynamic_icon = new NotificationsIndicator.Symbol ("/com/oculusdesktop/wingpanel/notifications/icons/notification.svg") {
+            dynamic_icon = new NotificationsIndicator.Symbol ("/org/orbylis/wingpanel/notifications/icons/notification.svg") {
                 pixel_size = 24,
                 tooltip_markup = _("Updating notifications…")
             };

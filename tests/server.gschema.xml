@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- A copy of the notification server's schema, for the tests: the summary reads Do Not Disturb and the per-app settings -->
 <schemalist>
-  <schema path="/io/elementary/notifications/" id="io.elementary.notifications">
+  <schema path="/org/orbylis/notifications/" id="org.orbylis.notifications">
     <key type="b" name="do-not-disturb">
       <default>false</default>
       <summary>Disable all notifications</summary>
     </key>
-    <child name="applications" schema="io.elementary.notifications.applications" />
+    <child name="applications" schema="org.orbylis.notifications.applications" />
   </schema>
-  <schema id="io.elementary.notifications.applications">
+  <schema id="org.orbylis.notifications.applications">
     <key type="b" name="ask">
       <default>true</default>
       <summary>Ask before allowing notifications</summary>

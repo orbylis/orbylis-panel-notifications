@@ -23,9 +23,9 @@ class H(http.server.BaseHTTPRequestHandler):
         self.send_response(200); self.send_header("Content-Type", "application/json")
         self.send_header("Content-Length", str(len(d))); self.end_headers(); self.wfile.write(d)
     def do_GET(self):
-        if self.path == "/oculus/v1/status": self.send_json({"enabled": True})
+        if self.path == "/orbylis/v1/status": self.send_json({"enabled": True})
         elif self.path == "/v1/models": self.send_json({"data": [{"id": i} for i in installed()]})
-        elif self.path == "/oculus/v1/catalog": self.send_json({"models": [
+        elif self.path == "/orbylis/v1/catalog": self.send_json({"models": [
             {"id": "big", "name": "Big", "kind": "chat", "fit": {"placement": "gpu"}},
             {"id": "tiny", "name": "Tiny", "kind": "chat", "fit": {"placement": "npu"}}]})
         else: self.send_response(404); self.send_header("Content-Length", "0"); self.end_headers()

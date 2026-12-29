@@ -93,7 +93,7 @@ void set_up (void* fixture) {
     } catch (Error e) {
         assert_no_error (e);
     }
-    database = Path.build_filename (root, "share", "com.oculusdesktop.wingpanel", "notifications.db");
+    database = Path.build_filename (root, "share", "org.orbylis.panel", "notifications.db");
     DirUtils.create_with_parents (Environment.get_user_cache_dir (), 0700);
     FileUtils.unlink (legacy ());
 }
@@ -406,7 +406,7 @@ void test_imported_durably (void* fixture) {
 // One that could not be imported is still cleared, or it would be imported another time
 void test_cleared_old_list (void* fixture) {
     write_old_list ("SECRET, and no list");
-    GLib.Test.expect_message ("com.oculusdesktop.panel.notifications", LogLevelFlags.LEVEL_WARNING, "*cannot be imported*");
+    GLib.Test.expect_message ("org.orbylis.panel.notifications", LogLevelFlags.LEVEL_WARNING, "*cannot be imported*");
     var store = new Store (database);
     clear (store);
     GLib.Test.assert_expected_messages ();
@@ -416,7 +416,7 @@ void test_cleared_old_list (void* fixture) {
 void test_cleared_without_database (void* fixture) {
     write_old_list ("SECRET");
     var plain = file_with ("a file where the folder would be");
-    GLib.Test.expect_message ("com.oculusdesktop.panel.notifications", LogLevelFlags.LEVEL_WARNING, "*No notification history*");
+    GLib.Test.expect_message ("org.orbylis.panel.notifications", LogLevelFlags.LEVEL_WARNING, "*No notification history*");
     var store = new Store (Path.build_filename (plain, "folder", "notifications.db"));
     var wait = new Wait ();
     store.clear.begin (wait.done);
@@ -473,7 +473,7 @@ void test_imported (void* fixture) {
     } catch (FileError e) {
         assert_no_error (e);
     }
-    GLib.Test.expect_message ("com.oculusdesktop.panel.notifications", LogLevelFlags.LEVEL_WARNING, "*cannot be read*");
+    GLib.Test.expect_message ("org.orbylis.panel.notifications", LogLevelFlags.LEVEL_WARNING, "*cannot be read*");
     var found = saved ();
     GLib.Test.assert_expected_messages ();
     assert_cmpuint (found.length, CompareOperator.EQ, 2);
@@ -496,7 +496,7 @@ void test_damaged (void* fixture) {
     } catch (FileError e) {
         assert_no_error (e);
     }
-    GLib.Test.expect_message ("com.oculusdesktop.panel.notifications", LogLevelFlags.LEVEL_WARNING, "*Starting a new*");
+    GLib.Test.expect_message ("org.orbylis.panel.notifications", LogLevelFlags.LEVEL_WARNING, "*Starting a new*");
     add (new Store (database), sent ("Fresh"));
     GLib.Test.assert_expected_messages ();
     assert_cmpuint (saved ().length, CompareOperator.EQ, 1);

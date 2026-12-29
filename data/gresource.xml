@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <gresources>
-  <gresource prefix="/com/oculusdesktop/wingpanel/notifications">
+  <gresource prefix="/org/orbylis/wingpanel/notifications">
     <file compressed="true">ListHeader.css</file>
     <file compressed="true">ListItem.css</file>
     <file compressed="true" preprocess="xml-stripblanks">icons/notification.svg</file>
   </gresource>
-  <gresource prefix="/com/oculusdesktop/wingpanel/icons">
+  <gresource prefix="/org/orbylis/wingpanel/icons">
     <file alias="scalable/status/notification-complete-symbolic.svg" compressed="true" preprocess="xml-stripblanks">icons/notification-complete-symbolic.svg</file>
   </gresource>
 </gresources>

@@ -16,7 +16,7 @@
  */
 
 public class Notifications.Notification : Object {
-    public enum CloseReason { // Matches enum in com.oculusdesktop.notifications
+    public enum CloseReason { // Matches enum in org.orbylis.notifications
         EXPIRED = 1,
         DISMISSED = 2,
         CLOSE_NOTIFICATION_CALL = 3,
