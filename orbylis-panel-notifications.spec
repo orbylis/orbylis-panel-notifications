@@ -18,13 +18,13 @@ BuildRequires:  sassc
 BuildRequires:  git
 BuildRequires:  pkgconfig(glib-2.0)
 BuildRequires:  pkgconfig(gobject-2.0)
-BuildRequires:  pkgconfig(granite-7)
+BuildRequires:  pkgconfig(granite-9)
 BuildRequires:  pkgconfig(marble-core-1)
 BuildRequires:  pkgconfig(json-glib-1.0)
 BuildRequires:  pkgconfig(gom-1.0)
 BuildRequires:  pkgconfig(gtk4)
 BuildRequires:  pkgconfig(libadwaita-1)
-BuildRequires:  pkgconfig(wingpanel-9)
+BuildRequires:  pkgconfig(orbylispanel)
 BuildRequires:  dbus-daemon
 BuildRequires:  xorg-x11-server-Xvfb
 
@@ -57,7 +57,7 @@ xvfb-run -a -s '-screen 0 1280x800x24' dbus-run-session -- meson test -C %{_vpat
 
 %files -f org.orbylis.panel.notifications.lang
 %license COPYING
-%{_libdir}/wingpanel-9/
+%{_libdir}/orbylispanel/
 %{_datadir}/glib-2.0/schemas/org.orbylis.panel.notifications.gschema.xml
 %{_metainfodir}/org.orbylis.panel.notifications.metainfo.xml
 

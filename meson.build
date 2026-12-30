@@ -42,7 +42,7 @@ gom = declare_dependency(
 )
 add_project_arguments('--vapidir', meson.current_build_dir(), language: 'vala')
 
-wingpanel_dep = dependency('wingpanel-9')
+wingpanel_dep = dependency('orbylispanel')
 wingpanel_indicatorsdir = wingpanel_dep.get_variable('indicatorsdir', pkgconfig_define: ['libdir', libdir])
 
 config_data = configuration_data()
@@ -74,7 +74,7 @@ shared_module(
         dependency('glib-2.0'),
         dependency('gobject-2.0'),
         dependency('gio-unix-2.0'),
-        dependency('granite-7', version: '>=7.7.0'),
+        dependency('granite-9', version: '>=9.0.0'),
         dependency('gtk4', version: '>=4.22'),
         dependency('libadwaita-1'),
         dependency('marble-core-1'),
@@ -159,7 +159,7 @@ if find_program('dbus-daemon', required: false).found()
             dependency('glib-2.0'),
             dependency('gobject-2.0'),
             dependency('gio-unix-2.0'),
-            dependency('granite-7', version: '>=7.7.0'),
+            dependency('granite-9', version: '>=9.0.0'),
             dependency('gtk4', version: '>=4.22'),
             dependency('libadwaita-1'),
             dependency('marble-core-1'),

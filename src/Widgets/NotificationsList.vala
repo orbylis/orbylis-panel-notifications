@@ -67,7 +67,7 @@ public class Notifications.NotificationsList : Granite.Bin {
             margin_bottom = 3,
             single_click_activate = true
         };
-        list_view.remove_css_class (Granite.STYLE_CLASS_VIEW);
+        list_view.remove_css_class ("view");
 
         var scrolled = new Gtk.ScrolledWindow () {
             child = list_view,

@@ -25,7 +25,7 @@ public class Notifications.SummaryView : Granite.Bin {
             max_width_chars = 40,
             xalign = 0
         };
-        note.add_css_class (Granite.STYLE_CLASS_SMALL_LABEL);
+        note.add_css_class ("small-label");
         note.add_css_class (Granite.CssClass.DIM);
 
         var box = new Gtk.Box (VERTICAL, 6) {
@@ -117,7 +117,7 @@ public class Notifications.SummaryView : Granite.Bin {
                 valign = CENTER,
                 tooltip_text = _("Open %s").printf (notification.app_name)
             };
-            button.add_css_class (Granite.STYLE_CLASS_FLAT);
+            button.add_css_class ("flat");
             button.update_property_value ({ Gtk.AccessibleProperty.DESCRIPTION }, { row.text });
             button.clicked.connect (() => open_notification (notification));
             box.append (button);
